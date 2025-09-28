@@ -1,0 +1,16 @@
+# Django and REST Framework
+Django>=4.2.0
+djangorestframework>=3.14.0
+django-cors-headers>=4.0.0
+
+# Database
+psycopg2-binary>=2.9.0
+
+# Environment management
+python-dotenv>=1.0.0
+
+# AI/ML APIs
+groq>=0.4.0
+
+# HTTP requests
+requests>=2.28.0
