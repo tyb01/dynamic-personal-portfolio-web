@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #39ff14;
+  --accent: #ffbf00;
+  --font-mono: 'Fira Mono', 'Consolas', 'Menlo', 'Monaco', 'monospace';
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  min-height: 100vh;
+  letter-spacing: 0.01em;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Terminal Blinking Block Cursor */
+.terminal-cursor {
+  display: inline-block;
+  width: 1ch;
+  background: var(--foreground);
+  color: var(--background);
+  animation: blink 1s steps(1) infinite;
+  margin-left: 2px;
+}
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Typing effect for headings */
+.typing {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 0.15em solid var(--foreground);
+  animation: typing 2s steps(30, end), blink 1s step-end infinite alternate;
+}
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+/* Custom Scrollbar for Terminal */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--foreground);
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #222;
+}
